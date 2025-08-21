@@ -1,0 +1,38 @@
+<h2 class="title">Fraud detector</h2>
+
+<div class="card p-3 mb-3">
+  <input type="file" (change)="onFile($event)" accept=".csv" class="form-control mb-2" />
+  <button class="btn btn-primary" (click)="send()" [disabled]="!file || loading">Analyze CSV</button>
+  <span *ngIf="loading" class="ms-2">Uploading...</span>
+  <pre *ngIf="error" class="error mt-3 mb-0 text-danger">{{error}}</pre>
+</div>
+
+<div *ngIf="res as data" class="row g-3"><!-- 👈 'as data' évite les 'possibly undefined' -->
+  <div class="col-xl-3 col-lg-4">
+    <div class="card p-3 mb-3">
+      <h6 class="text-uppercase mb-1">Total</h6>
+      <h2 class="m-0">{{ data.summary.total | number }}</h2>
+    </div>
+    <div class="card p-3 mb-3">
+      <h6 class="text-uppercase mb-1">Fraud</h6>
+      <h2 class="m-0 text-danger">{{ data.summary.fraud | number }}</h2>
+    </div>
+    <div class="card p-3">
+      <h6 class="text-uppercase mb-1">Normal</h6>
+      <h2 class="m-0 text-success">{{ data.summary.normal | number }}</h2>
+    </div>
+  </div>
+
+  <div class="col-xl-9 col-lg-8">
+    <div class="card p-3">
+      <h5 class="mb-3">RÉPARTITION</h5>
+      <apx-chart
+        [series]="donutSeries"
+        [chart]="donutChart"
+        [labels]="donutLabels"
+        [legend]="donutLegend"
+        [responsive]="donutResponsive">
+      </apx-chart>
+    </div>
+  </div>
+</div>
